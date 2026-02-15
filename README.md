@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 IITD BookShare
+
+A peer-to-peer book sharing platform built exclusively for IIT Delhi students. List books you own, discover books your peers have, and borrow — all for free.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Framework | Next.js 16 (App Router) |
+| Database + Auth + Realtime | Supabase |
+| Styling | Tailwind CSS v4 |
+| Notifications | react-hot-toast |
+| Book Covers | Open Library Covers API |
+
+## Features
+
+- **Magic Link Auth** — Passwordless email login via Supabase
+- **Onboarding** — Name, entry number, department, hostel
+- **Book Listing** — ISBN-based auto cover fetch, condition grading
+- **Browse & Filter** — Search by title/author, filter by subject/condition/availability
+- **Borrow Workflow** — Request → Accept/Decline → Return
+- **Wishlist** — Post books you're looking for; get matched when they appear
+- **Realtime Chat** — In-app messaging for active borrows
+- **User Profiles** — Public profile with available books
+- **Admin Panel** — Manage users and books (email-gated)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- A [Supabase](https://supabase.com) project
+
+### 1. Clone & Install
+
+```bash
+git clone <your-repo-url>
+cd Pustak
+npm install
+```
+
+### 2. Configure Environment
+
+Copy the example env file and fill in your Supabase credentials:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Edit `.env.local`:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_ADMIN_EMAIL=admin@iitd.ac.in
+```
+
+### 3. Set Up Database
+
+Run the SQL in `supabase/schema.sql` in your Supabase SQL editor. This creates all tables, indexes, RLS policies, and enables realtime.
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── page.tsx           # Landing page
+│   ├── auth/              # Login (magic link)
+│   ├── onboarding/        # Profile completion
+│   ├── dashboard/         # User home
+│   ├── books/             # Browse, new, [id]
+│   ├── my-books/          # Manage listed books
+│   ├── my-borrows/        # Borrowing activity
+│   ├── wishlist/          # Personal + community
+│   ├── messages/[borrowId]/ # Realtime chat
+│   ├── profile/           # Edit profile
+│   ├── users/[id]/        # Public profile
+│   └── admin/             # Admin panel
+├── components/
+│   ├── Navbar.tsx
+│   ├── BookCard.tsx
+│   └── LoadingSkeleton.tsx
+├── lib/
+│   ├── supabase.ts        # Client helpers
+│   └── utils.ts           # Formatting, constants
+└── middleware.ts           # Route protection
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Deploy to [Vercel](https://vercel.com):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push to GitHub
+2. Import project in Vercel
+3. Add environment variables
+4. Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
